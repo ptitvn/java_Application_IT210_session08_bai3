@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Rút tiền ngân hàng</title>
+</head>
+<body>
+<h2>Form rút tiền</h2>
+<form th:action="@{/withdraw/submit}" th:object="${withdrawRequest}" method="post">
+    <label for="withdrawAmount">Số tiền rút:</label><br>
+    <input type="number" id="withdrawAmount" th:field="*{withdrawAmount}"><br>
+    <span th:if="${#fields.hasErrors('withdrawAmount')}" th:errors="*{withdrawAmount}" style="color:red"></span><br><br>
+
+    <button type="submit">Rút tiền</button>
+</form>
+
+<p th:text="${message}"></p>
+</body>
+</html>
